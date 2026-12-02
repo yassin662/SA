@@ -1,0 +1,51 @@
+/* Navbar styles. This file works alone: it does not need theme.css. */
+
+.navbar,
+.navbar * {
+  box-sizing: border-box;
+}
+
+.navbar {
+  background: #12263a;
+  font-family: "Segoe UI", Arial, sans-serif;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 10px 20px;
+}
+
+.navbar .logo {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.navbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.navbar a {
+  color: #cfe3e1;
+  text-decoration: none;
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+
+.navbar a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 14px;
+  transition: font-size 0.3s ease;
+}
+
+/* The link of the page you are on */
+.navbar a.active {
+  background: #0f766e;
+  color: #ffffff;
+}

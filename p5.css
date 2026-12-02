@@ -1,0 +1,320 @@
+/* P5 My appointments. Palette: Clinic Teal (team guide). */
+
+:root {
+  --navy: #12263A;
+  --teal: #0F766E;
+  --teal-dark: #0B5C55;
+  --teal-light: #E4F2F1;
+  --bg: #F2F7F7;
+  --white: #FFFFFF;
+  --line: #D9E3E6;
+  --text: #1B2733;
+  --gray: #5B6B7A;
+  --red: #B42318;
+  --red-light: #FDECEA;
+
+  /* Appointment status colors: keep identical to the team guide's four badges */
+  --st-confirmed-bg: #E4F2F1;
+  --st-confirmed-fg: #0B5C55;
+  --st-pending-bg: #FEF3C7;
+  --st-pending-fg: #92400E;
+  --st-cancelled-bg: #ECEFF1;
+  --st-cancelled-fg: #5B6B7A;
+  --st-completed-bg: #E3ECF7;
+  --st-completed-fg: #1D4E89;
+}
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+h1, h2, h3 { color: var(--navy); margin: 0; }
+h1 { font-size: 26px; line-height: 1.2; }
+h2 { font-size: 18px; }
+h3 { font-size: 16px; }
+
+.sub { margin: 6px 0 0; color: var(--gray); }
+.page-head { margin-bottom: 20px; }
+
+a { color: var(--teal); }
+a:hover { color: var(--teal-dark); }
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ---------- Groups and list ---------- */
+
+.group { margin-top: 28px; }
+.group h2 { margin-bottom: 10px; }
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.appt-list { list-style: none; margin: 0; padding: 0; }
+
+.appt {
+  display: grid;
+  grid-template-columns: 60px 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+}
+.appt:first-child { border-top: 0; }
+
+.when {
+  text-align: center;
+  background: var(--teal-light);
+  border-radius: 8px;
+  padding: 6px 0;
+  line-height: 1.2;
+}
+.when .wd, .when .mon { display: block; font-size: 12px; color: var(--gray); }
+.when .num { display: block; font-size: 22px; font-weight: 700; color: var(--navy); }
+
+.info p { margin: 2px 0 0; color: var(--gray); font-size: 14px; }
+.info .time { color: var(--navy); font-weight: 600; font-size: 15px; margin-top: 6px; }
+
+.appt.is-inactive .when { background: #EEF1F3; }
+.appt.is-cancelled h3,
+.appt.is-cancelled .time { color: var(--gray); }
+
+.actions { display: flex; gap: 8px; justify-content: flex-end; min-width: 0; }
+
+.empty {
+  margin: 0;
+  padding: 24px 20px;
+  color: var(--gray);
+}
+
+/* ---------- Status badges ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.st-confirmed { background: var(--st-confirmed-bg); color: var(--st-confirmed-fg); }
+.st-pending   { background: var(--st-pending-bg);   color: var(--st-pending-fg); }
+.st-cancelled { background: var(--st-cancelled-bg); color: var(--st-cancelled-fg); }
+.st-completed { background: var(--st-completed-bg); color: var(--st-completed-fg); }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: var(--white);
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary { background: var(--teal); color: var(--white); }
+.btn-primary:hover:not(:disabled) { background: var(--teal-dark); }
+
+.btn-outline { border-color: var(--teal); color: var(--teal-dark); }
+.btn-outline:hover { background: var(--teal-light); }
+
+.btn-danger-outline { border-color: #E4B5B0; color: var(--red); }
+.btn-danger-outline:hover { background: var(--red-light); border-color: var(--red); }
+
+.btn-danger { background: var(--red); color: var(--white); }
+.btn-danger:hover { background: #8F1C12; }
+
+.link-btn {
+  font: inherit;
+  font-size: 13px;
+  color: var(--gray);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-btn:hover { color: var(--navy); }
+.footer-tools { margin: 32px 0 0; text-align: center; }
+
+/* ---------- Notice (confirmation / error after an action) ---------- */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid;
+  margin-bottom: 8px;
+}
+.notice p { margin: 0; }
+.notice-success { background: var(--teal-light); border-color: var(--teal); color: var(--teal-dark); }
+.notice-error { background: var(--red-light); border-color: var(--red); color: var(--red); }
+.notice-close {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  flex-shrink: 0;
+}
+
+/* ---------- Dialogs ---------- */
+
+dialog {
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  width: calc(100% - 32px);
+  max-width: 560px;
+  color: var(--text);
+  background: var(--white);
+  box-shadow: 0 20px 50px rgba(18, 38, 58, 0.35);
+}
+dialog::backdrop { background: rgba(18, 38, 58, 0.55); }
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: dialog-in 0.18s ease-out; }
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+
+.dialog-body { padding: 24px; }
+.dialog-body h2 { font-size: 20px; }
+
+.summary {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.hint { margin: 12px 0 0; color: var(--gray); font-size: 14px; }
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.field-label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 0;
+}
+
+.select {
+  font: inherit;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--text);
+}
+
+.slots-field { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.slot {
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--teal-dark);
+  cursor: pointer;
+}
+.slot .t { font-size: 14px; font-weight: 600; }
+.slot small { font-size: 11px; color: var(--gray); }
+.slot:hover:not(:disabled) { background: var(--teal-light); }
+.slot[aria-pressed="true"] { background: var(--teal); color: var(--white); }
+.slot[aria-pressed="true"] small { color: var(--white); }
+
+.slot:disabled { cursor: not-allowed; }
+.slot.is-booked { background: #EEF1F3; border-color: var(--line); color: var(--gray); }
+.slot.is-booked .t { text-decoration: line-through; }
+.slot.is-current { background: var(--white); border: 1px dashed var(--gray); color: var(--gray); }
+
+.note { margin: 10px 0 0; color: var(--gray); font-size: 14px; }
+.choice { margin: 14px 0 0; font-weight: 600; color: var(--navy); }
+
+.inline-error {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: var(--red-light);
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  color: var(--red);
+}
+
+.demo {
+  display: block;
+  margin-top: 18px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--gray);
+  font-size: 13px;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  .appt {
+    grid-template-columns: 56px 1fr;
+    grid-template-areas:
+      "when info"
+      ". status"
+      ". actions";
+    gap: 10px 14px;
+  }
+  .when { grid-area: when; }
+  .info { grid-area: info; }
+  .badge { grid-area: status; justify-self: start; }
+  .actions { grid-area: actions; justify-content: flex-start; flex-wrap: wrap; }
+  .dialog-actions .btn { flex: 1 1 auto; }
+}

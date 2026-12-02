@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My appointments | Clinic Appointment System</title>
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="p5.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <span class="logo">Clinic Appointment System</span>
+    <nav>
+      <a href="p1-signin.html">Sign in</a>
+      <a href="p2-directory.html">Doctors</a>
+      <a href="p3-doctor.html">Doctor profile</a>
+      <a href="p4-book.html">Book</a>
+      <a class="active" href="p5-my-appointments.html">My appointments</a>
+      <a href="p6-schedule.html">Doctor schedule</a>
+      <a href="p7-admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <h1>My appointments</h1>
+      <p class="sub">Cancel or reschedule your upcoming visits.</p>
+    </div>
+
+    <!-- Confirmation / error messages after cancel or reschedule (FR-16 states) -->
+    <div id="notice" aria-live="polite"></div>
+
+    <section class="group" aria-labelledby="upcomingTitle">
+      <h2 id="upcomingTitle">Upcoming</h2>
+      <div class="panel">
+        <ul id="upcomingList" class="appt-list"></ul>
+        <p id="upcomingEmpty" class="empty" hidden>
+          You have no upcoming appointments.
+          <a href="p2-directory.html">Find a doctor</a> to book one.
+        </p>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="pastTitle">
+      <h2 id="pastTitle">Past and cancelled</h2>
+      <div class="panel">
+        <ul id="pastList" class="appt-list"></ul>
+        <p id="pastEmpty" class="empty" hidden>No past or cancelled appointments yet.</p>
+      </div>
+    </section>
+
+    <p class="footer-tools">
+      <button type="button" id="resetBtn" class="link-btn">Reset sample data</button>
+    </p>
+  </main>
+
+  <!-- Cancel confirmation (DG-05: Confirm cancellation) -->
+  <dialog id="cancelDialog" aria-labelledby="cancelTitle">
+    <div class="dialog-body">
+      <h2 id="cancelTitle">Cancel this appointment?</h2>
+      <p id="cancelSummary" class="summary"></p>
+      <p class="hint">The time slot will be released so other patients can book it.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" id="keepBtn" autofocus>Keep appointment</button>
+        <button type="button" class="btn btn-danger" id="confirmCancelBtn">Yes, cancel appointment</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Reschedule (DG-05: Choose a new open slot, same doctor) -->
+  <dialog id="rescheduleDialog" aria-labelledby="rsTitle">
+    <div class="dialog-body">
+      <h2 id="rsTitle">Reschedule appointment</h2>
+      <p id="rsSummary" class="summary"></p>
+
+      <label for="rsDate" class="field-label">Date</label>
+      <select id="rsDate" class="select"></select>
+
+      <fieldset class="slots-field">
+        <legend class="field-label">Times</legend>
+        <div id="rsSlots" class="slots"></div>
+        <p id="rsNoSlots" class="note" hidden>No open times on this date. Choose another date.</p>
+      </fieldset>
+
+      <p id="rsChoice" class="choice">Select a time to continue.</p>
+      <p id="rsError" class="inline-error" role="alert" hidden></p>
+
+      <label class="demo">
+        <input type="checkbox" id="demoConflict">
+        Demo: another patient books the selected time first
+      </label>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" id="rsKeepBtn">Keep current time</button>
+        <button type="button" class="btn btn-primary" id="rsConfirmBtn" disabled>Confirm new time</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="p5.js"></script>
+</body>
+</html>
